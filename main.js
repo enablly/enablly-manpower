@@ -1,0 +1,98 @@
+/* ================================================================
+   CONFIG — tukar di sini sahaja / change these in one place only
+   ================================================================ */
+// Nombor WhatsApp penerima (format antarabangsa, tanpa + atau ruang).
+// PLACEHOLDER — gantikan dengan nombor sebenar sebelum dilancarkan.
+var WHATSAPP_NUMBER = "60XXXXXXXXX";
+
+// Emel hubungan (dipaparkan di footer)
+var CONTACT_EMAIL = "chris@sales.enablly.com";
+
+// Mesej ringkas untuk butang "WhatsApp terus"
+var WA_GREETING = "Salam, saya majikan dan ingin bertanya tentang pengambilan pekerja asing.";
+/* ================================================================ */
+
+(function () {
+  "use strict";
+
+  function waLink(text) {
+    return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+  }
+
+  // Every WhatsApp link on the page uses WHATSAPP_NUMBER
+  var greet = waLink(WA_GREETING);
+  document.querySelectorAll("[data-wa]").forEach(function (a) {
+    a.href = greet;
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  // Email link uses CONTACT_EMAIL
+  document.querySelectorAll("[data-email]").forEach(function (a) {
+    a.href = "mailto:" + CONTACT_EMAIL;
+    a.textContent = CONTACT_EMAIL;
+  });
+
+  // Employer form -> WhatsApp message
+  var form = document.getElementById("employer-form");
+  var errBox = document.getElementById("form-error");
+
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var firstBad = null;
+      form.querySelectorAll("[required]").forEach(function (el) {
+        var bad = !el.value.trim();
+        el.setAttribute("aria-invalid", bad ? "true" : "false");
+        if (bad && !firstBad) firstBad = el;
+      });
+      if (firstBad) {
+        errBox.textContent = "Sila lengkapkan semua ruangan bertanda *.";
+        errBox.hidden = false;
+        firstBad.focus();
+        return;
+      }
+      errBox.hidden = true;
+
+      var lines = ["Pertanyaan majikan — Enablly Manpower", ""];
+      var fields = form.querySelectorAll("input:not([type=radio]), select, textarea");
+      fields.forEach(function (el) {
+        var v = el.value.trim();
+        if (!v) return;
+        var label = form.querySelector('label[for="' + el.id + '"]');
+        var name = label ? label.textContent.replace("*", "").trim() : el.name;
+        lines.push(name + ": " + v);
+      });
+      var housing = form.querySelector('input[name="housing"]:checked');
+      if (housing) lines.push("Penginapan pekerja telah disediakan?: " + housing.value);
+
+      var url = waLink(lines.join("\n"));
+      var win = window.open(url, "_blank", "noopener");
+      if (!win) window.location.href = url;
+    });
+
+    form.addEventListener("input", function (e) {
+      if (e.target.getAttribute("aria-invalid") === "true" && e.target.value.trim()) {
+        e.target.setAttribute("aria-invalid", "false");
+      }
+    });
+  }
+
+  // Subtle scroll reveal (skipped when reduced motion is preferred)
+  var items = document.querySelectorAll(".reveal");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  }
+})();
