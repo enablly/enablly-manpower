@@ -67,6 +67,7 @@ h1{font-family:var(--cond);font-weight:900;font-size:clamp(2.8rem,12vw,5.6rem);l
 .hero .lead{max-width:56ch}
 .hero .cta-row{justify-content:center}
 .hero .trust{border-left:0;padding-left:0;max-width:52ch}
+.hero .lead strong,.ribbon-navy .yl{white-space:nowrap}
 .hero-anim{display:none;margin:28px auto 0;max-width:960px}
 .js .hero-anim{display:block}
 .hero-anim-box{width:100%;max-height:420px;aspect-ratio:16/7;margin:0 auto}
