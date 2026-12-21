@@ -17,6 +17,11 @@
 "s008":["NEW: ALL SECTORS NOW OPEN!","TERKINI: SEMUA SEKTOR DIBUKA!","最新：所有行业现已开放！"],
 "s009":["Staff up.","Tambah pekerja,","人手到位，"],
 "s010":["Scale up","besarkan bisnes","业务扩张"],
+"s010b":["The wait is over","Penantian dah tamat","等待结束"],
+"s010c":["End the shortage","Cukup pekerja","告别用工荒"],
+"s010d":["Take on more work","Ambil lebih kerja","承接更多订单"],
+"s010e":["Affordable manpower","Kos pekerja berpatutan","高性价比人力"],
+"og_title":["Staff Up. Scale Up. — Foreign Worker Recruitment Malaysia | Enablly Manpower","Tambah Pekerja, Besarkan Bisnes — Pengambilan Pekerja Asing Malaysia | Enablly Manpower","人手到位，业务扩张 — 马来西亚外籍员工招聘 | Enablly Manpower"],
 "s011":["Stop turning down work for lack of hands. Foreign worker recruitment is now open through FWCMS for every sector below, so you can bring in cost-effective manpower and grow. From the MYFutureJobs advert to permits issued — <strong>we handle it, you focus.</strong>","Jangan tolak kerja lagi sebab tak cukup orang. Pengambilan pekerja asing kini dibuka melalui FWCMS untuk semua sektor di bawah — masa untuk tambah tenaga kerja yang kos efektif dan kembangkan bisnes anda. Dari iklan MYFutureJobs sampai permit dikeluarkan — <strong>kami urus, anda fokus.</strong>","不必再因人手不足而推掉订单。外籍员工招聘现已通过 FWCMS 向以下所有行业开放，您可以引进高性价比的人力，扩大业务。从 MYFutureJobs 招聘广告到准证签发 — <strong>我们处理，您专注。</strong>"],
 "s012":["Ask on WhatsApp","Tanya di WhatsApp","WhatsApp 咨询"],
 "s013":["Fill in the employer form","Isi borang majikan","填写雇主表格"],
@@ -193,6 +198,10 @@
     document.title = t("title");
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute("content", t("desc"));
+    // social preview metadata (crawlers read the static EN values; these follow the visitor's choice)
+    [['meta[property="og:title"]', "og_title"], ['meta[name="twitter:title"]', "og_title"],
+     ['meta[property="og:description"]', "desc"], ['meta[name="twitter:description"]', "desc"]]
+      .forEach(function (m) { var el = document.querySelector(m[0]); if (el) el.setAttribute("content", t(m[1])); });
     each("[data-i18n]", function (el) { el.innerHTML = t(el.getAttribute("data-i18n")); });
     each("[data-i18n-ph]", function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
     each("[data-i18n-aria]", function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
