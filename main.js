@@ -8,34 +8,48 @@ var WHATSAPP_NUMBER = "60123458846";
 // Emel hubungan (dipaparkan di footer)
 var CONTACT_EMAIL = "chris@sales.enablly.com";
 
-// Mesej ringkas untuk butang "WhatsApp terus"
+// Mesej ringkas untuk butang "WhatsApp terus" (sandaran sahaja — teks sebenar
+// mengikut bahasa dipilih, dalam lang.js: "wa_greet")
 var WA_GREETING = "Salam, saya majikan dan ingin bertanya tentang pengambilan pekerja asing.";
 /* ================================================================ */
 
 (function () {
   "use strict";
+  var form = document.getElementById("employer-form");
+  var errBox = document.getElementById("form-error");
 
   function waLink(text) {
     return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
   }
 
-  // Every WhatsApp link on the page uses WHATSAPP_NUMBER
-  var greet = waLink(WA_GREETING);
-  document.querySelectorAll("[data-wa]").forEach(function (a) {
-    a.href = greet;
-    a.target = "_blank";
-    a.rel = "noopener";
-  });
+  // Text in the visitor's chosen language (lang.js); falls back to the BM default
+  function tr(key, fallback) {
+    var v = window.i18n ? window.i18n.t(key) : "";
+    return v || fallback;
+  }
 
-  // Email link uses CONTACT_EMAIL
-  document.querySelectorAll("[data-email]").forEach(function (a) {
-    a.href = "mailto:" + CONTACT_EMAIL;
-    a.textContent = CONTACT_EMAIL;
+  // Every WhatsApp link on the page uses WHATSAPP_NUMBER (re-applied after a language switch,
+  // because translated FAQ text re-creates its WhatsApp link)
+  function applyLinks() {
+    var greet = waLink(tr("wa_greet", WA_GREETING));
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = greet;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+    // Email link uses CONTACT_EMAIL
+    document.querySelectorAll("[data-email]").forEach(function (a) {
+      a.href = "mailto:" + CONTACT_EMAIL;
+      a.textContent = CONTACT_EMAIL;
+    });
+  }
+  applyLinks();
+  document.addEventListener("langchange", function () {
+    applyLinks();
+    if (errBox && !errBox.hidden) errBox.textContent = tr("err_req", "Sila lengkapkan semua ruangan bertanda *.");
   });
 
   // Employer form -> WhatsApp message
-  var form = document.getElementById("employer-form");
-  var errBox = document.getElementById("form-error");
 
   if (form) {
     form.addEventListener("submit", function (e) {
@@ -48,14 +62,14 @@ var WA_GREETING = "Salam, saya majikan dan ingin bertanya tentang pengambilan pe
         if (bad && !firstBad) firstBad = el;
       });
       if (firstBad) {
-        errBox.textContent = "Sila lengkapkan semua ruangan bertanda *.";
+        errBox.textContent = tr("err_req", "Sila lengkapkan semua ruangan bertanda *.");
         errBox.hidden = false;
         firstBad.focus();
         return;
       }
       errBox.hidden = true;
 
-      var lines = ["Pertanyaan majikan — Enablly Manpower", ""];
+      var lines = [tr("msg_head", "Pertanyaan majikan — Enablly Manpower"), ""];
       var fields = form.querySelectorAll("input:not([type=radio]), select, textarea");
       fields.forEach(function (el) {
         var v = el.value.trim();
@@ -65,7 +79,10 @@ var WA_GREETING = "Salam, saya majikan dan ingin bertanya tentang pengambilan pe
         lines.push(name + ": " + v);
       });
       var housing = form.querySelector('input[name="housing"]:checked');
-      if (housing) lines.push("Penginapan pekerja telah disediakan?: " + housing.value);
+      if (housing) {
+        var legend = form.querySelector("fieldset legend");
+        lines.push(legend.textContent.trim() + ": " + housing.parentNode.textContent.trim());
+      }
 
       var url = waLink(lines.join("\n"));
       var win = window.open(url, "_blank", "noopener");
