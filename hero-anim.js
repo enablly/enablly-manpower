@@ -90,7 +90,8 @@
     o = o || {};
     var two = !!o.two, h = F.h, m = o.m;
     var nm = two ? { hd: "h2", bd: "b2", al: "a2l", ar: "a2r", gl: "g2l", gr: "g2r" } : { hd: "hd", bd: "bd", al: "al", ar: "ar", gl: "gl", gr: "gr", hat: "hat" };
-    var tn = two ? { hd: "navyD", bd: "glass", al: "navy", ar: "navy", gl: "navy", gr: "navy" } : { hd: "navyD", bd: "red", al: "red", ar: "red", gl: "navy", gr: "navy", hat: o.hat || "gold" };
+    var navyLook = o.look ? o.look === "navy" : two;
+    var tn = navyLook ? { hd: "navyD", bd: "glass", al: "navy", ar: "navy", gl: "navy", gr: "navy" } : { hd: "navyD", bd: "red", al: "red", ar: "red", gl: "navy", gr: "navy", hat: o.hat || "gold" };
     var lw = { al: h * .072, ar: h * .072, gl: h * .085, gr: h * .085 };
     for (var k in nm) if (F[k]) put(s, nm[k], F[k], tn[k], { w: lw[k], m: m });
   }
@@ -124,7 +125,7 @@
 
   function construction() {
     var s = {}, sway = function (t) { return { cx: 402, cy: 78, a: .07 * sin(t * .0017) }; };
-    common(s, 420, 140, 150);
+    common(s, 420, 165, 130);
     put(s, "bg", RR(706, 182, 48, 136, 3), "pale");
     put(s, "main", R(500, 106, 184, 212), "pale");
     put(s, "main2", RR(108, 54, 372, 4, 1), "navy");
@@ -170,7 +171,7 @@
     put(s, "t8", RR(522, 262, 50, 56, 2), "glassL");
     put(s, "t9", C(676, 54, 9), "mist", { m: puff(0) });
     put(s, "t10", C(692, 38, 12), "mist", { m: puff(1.5) });
-    put(s, "t11", C(712, 20, 15), "mist", { m: puff(3) });
+    put(s, "t11", C(710, 26, 14), "mist", { m: puff(3) });
     put(s, "t12", RR(108, 244, 32, 46, 3), "glassL");
     put(s, "t13", RR(114, 250, 20, 12, 2), "gold");
     put(s, "t14", RR(150, 300, 74, 18, 3), "navyD");
@@ -196,7 +197,7 @@
     function sw(cx, cy, ph) { return function (t) { return { cx: cx, cy: cy, a: .06 * sin(t * .0014 + ph) }; }; }
     var pole = function (t) { return { cx: 394, cy: 244, a: .05 * sin(t * .0017) }; };
     var A = [192, 224, 258, 292, 326, 358];
-    common(s, 400, 112, 150);
+    common(s, 400, 170, 115);
     put(s, "bg", [[40, GY], [150, 292], [280, 302], [420, 276], [560, 296], [680, 280], [760, 300], [760, GY]], "pale");
     put(s, "main", trunk(186, 204, 124, 18, 9, -16), "navy");
     put(s, "main2", trunk(568, 548, 140, 18, 9, 18), "navy");
@@ -223,8 +224,10 @@
     var flick = function (t) { return { cx: 325, cy: 285, s: 1 + .12 * sin(t * .009) }; };
     common(s, 230, 210, 120);
     put(s, "bg", [[500, 250], [500, 175]].concat(arc(590, 175, 90, 180, 360, 10), [[680, 175], [680, 250]]), "pale");
-    put(s, "main", RR(438, 244, 284, 15, 6), "navy");
+    put(s, "main", RR(426, 310, 308, 8, 4), "pale");           // floor mat
     put(s, "main2", E(220, 290, 130, 17), "glassL");
+    put(s, "mid", RR(438, 244, 284, 15, 6), "navy");           // table top, drawn in front of the therapist
+    put(s, "mid2", RR(462, 288, 236, 7, 3), "navyD");          // lower shelf, also in front
     // petals back to front
     [[-8, 56, 15, "rose"], [-172, 56, 15, "rose"], [-30, 74, 19, "rose"], [-150, 74, 19, "rose"], [-60, 88, 21, "red"], [-120, 88, 21, "red"], [-90, 98, 23, "red"]]
       .forEach(function (q, i) { put(s, "t" + i, leaf(220, 272, q[0], q[1], q[2], 0, 0), q[3], { m: breathe }); });
@@ -244,8 +247,8 @@
     ["bd", "al", "ar", "gl", "gr"].forEach(function (k) { c[k] = c[k].map(function (q) { return [455 + (q[1] - (GY - 250)), 234 + q[0] * .6]; }); });
     c.hd = C(470, 233, 13);
     c.h = 150; // limb thickness of a normal-size figure
-    putFig(s, c, { two: 1 });
-    putFig(s, fig(600, 150, { hl: [574, 232], hr: [626, 234] }), { m: press });
+    putFig(s, c, { look: "navy" });                                                     // client: drawn last, on the table
+    putFig(s, fig(600, 150, { hl: [574, 216], hr: [626, 218] }), { two: 1, look: "red", m: press }); // therapist: behind the table
     return s;
   }
 
@@ -287,6 +290,7 @@
   for (i = 0; i < 8; i++) slot("l" + i, 1, LM);
   for (i = 0; i < 6; i++) slot("p" + i, 0, FM);
   slot("g2l", 1, 3); slot("g2r", 1, 3); slot("b2", 0, FM); slot("a2l", 1, 3); slot("a2r", 1, 3); slot("h2", 0, FM);
+  slot("mid2", 0, FM); slot("mid", 0, FM);
   slot("gl", 1, 3); slot("gr", 1, 3); slot("bd", 0, FM); slot("al", 1, 3); slot("ar", 1, 3); slot("hd", 0, FM); slot("hat", 0, FM);
   for (i = 0; i < 3; i++) slot("x" + i, 0, FM);
 
@@ -339,6 +343,8 @@
   }
 
   var LABELS = ["Hotel", "Pembinaan", "Pembuatan", "Perladangan", "Spa", "Perkhidmatan"];
+  function label(k) { var v = window.i18n ? window.i18n.t("scene" + k) : ""; return v || LABELS[k]; }
+  document.addEventListener("langchange", function () { if (cap && shown >= 0) cap.textContent = label(shown); });
   var SC = [hotel(), construction(), manufacturing(), plantation(), spa(), services()].map(function (s) {
     return SLOTS.map(function (sl) { return s[sl.n] ? norm(s[sl.n], sl) : null; });
   });
@@ -410,7 +416,7 @@
       }
     });
     var cur = U > .45 ? b : a;
-    if (cur !== shown) { shown = cur; if (cap) cap.textContent = LABELS[cur]; }
+    if (cur !== shown) { shown = cur; if (cap) cap.textContent = label(cur); }
     if (cap) cap.style.opacity = (U < 0 ? 1 : U < .3 ? 1 - U / .3 : U > .6 ? (U - .6) / .4 : 0).toFixed(2);
   }
 
