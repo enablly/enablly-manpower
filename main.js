@@ -3,7 +3,7 @@
    ================================================================ */
 // Nombor WhatsApp penerima (format antarabangsa, tanpa + atau ruang).
 // PLACEHOLDER — gantikan dengan nombor sebenar sebelum dilancarkan.
-var WHATSAPP_NUMBER = "60XXXXXXXXX";
+var WHATSAPP_NUMBER = "60123458846";
 
 // Emel hubungan (dipaparkan di footer)
 var CONTACT_EMAIL = "chris@sales.enablly.com";
