@@ -2,7 +2,7 @@
    CONFIG — tukar di sini sahaja / change these in one place only
    ================================================================ */
 // Nombor WhatsApp penerima (format antarabangsa, tanpa + atau ruang).
-// PLACEHOLDER — gantikan dengan nombor sebenar sebelum dilancarkan.
+// Nombor sebenar (dikemas kini untuk pelancaran).
 var WHATSAPP_NUMBER = "60123458846";
 
 // Emel hubungan (dipaparkan di footer)
