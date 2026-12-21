@@ -61,6 +61,19 @@ h1{font-family:var(--cond);font-weight:900;font-size:clamp(2.8rem,12vw,5.6rem);l
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 18px}
 .trust{font-size:.88rem;color:var(--muted);border-left:3px solid var(--red);padding-left:12px;max-width:60ch;margin:0}
 
+/* Hero v3: centered + morphing-points animation */
+.hero{text-align:center}
+.hero-top{flex-direction:column;justify-content:center}
+.hero .lead,.hero .trust{margin-left:auto;margin-right:auto}
+.hero .lead{max-width:56ch}
+.hero .cta-row{justify-content:center}
+.hero .trust{border-left:0;padding-left:0;max-width:52ch}
+.hero-anim{display:none;margin:28px auto 0;max-width:960px}
+.js .hero-anim{display:block}
+.hero-anim-box{width:100%;max-height:420px;aspect-ratio:16/7;margin:0 auto}
+.hero-anim-box svg{display:block;width:100%;height:100%;overflow:visible}
+.hero-anim-cap{margin:6px 0 0;height:1.6em;font-family:var(--cond);font-weight:900;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+
 /* Ribbons & bands */
 .ribbon-navy{background:var(--navy);color:#fff;text-align:center;padding:16px 0}
 .ribbon-navy p{margin:0 auto;font-family:var(--cond);font-weight:900;font-size:clamp(1rem,3vw,1.4rem);line-height:1.25;letter-spacing:.01em}
