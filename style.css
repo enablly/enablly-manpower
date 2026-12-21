@@ -54,7 +54,19 @@ section[id]{scroll-margin-top:var(--hdr)}
 h1{font-family:var(--cond);font-weight:900;font-size:clamp(2.8rem,12vw,5.6rem);line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:.35em}
 .h1-a{display:block;color:var(--navy)}
 .h1-b{display:block;color:var(--red)}
-.h1-b::after{content:"!"}
+/* Rotating benefit line: all phrases are real text stacked in one grid cell, so the
+   block always reserves the height of the longest phrase (no layout shift). Without JS
+   or with reduced motion, only the first phrase is visible. */
+.rot{display:grid}
+.rot-i{grid-area:1/1;visibility:hidden}
+.rot-i:first-child{visibility:visible}
+/* No JS or reduced motion: no rotation, so don't reserve space for the other phrases */
+html:not(.js) .rot-i:not(:first-child){display:none}
+@media (prefers-reduced-motion:reduce){.rot-i:not(:first-child){display:none}}
+.rot-i::after{content:"!"}
+.rot.running .rot-i{visibility:visible;opacity:0;transform:translateY(.28em);filter:blur(6px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+.rot.running .rot-i.is-on{opacity:1;transform:none;filter:none}
+.rot.running .rot-i.is-out{opacity:0;transform:translateY(-.28em);filter:blur(6px)}
 .lead{font-size:clamp(1.05rem,2.6vw,1.25rem);color:#24324A;max-width:60ch}
 .lead strong{color:var(--red)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 18px}
@@ -192,7 +204,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 
 /* Chinese typography */
 html[lang="zh-Hans"] h1,html[lang="zh-Hans"] h2{letter-spacing:0}
-html[lang="zh-Hans"] .h1-b::after{content:"！"}
+html[lang="zh-Hans"] .rot-i::after{content:"！"}
 html[lang="zh-Hans"] .ribbon-red p{font-family:"Kaiti SC","STKaiti","KaiTi","BiauKai",serif;font-style:normal}
 
 @media (min-width:640px){
