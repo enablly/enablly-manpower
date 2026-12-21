@@ -112,4 +112,26 @@ var WA_GREETING = "Salam, saya majikan dan ingin bertanya tentang pengambilan pe
     }, { rootMargin: "0px 0px -8% 0px" });
     items.forEach(function (el) { io.observe(el); });
   }
+
+  // Rotating benefit headline (second line of the H1). Every phrase is already in the HTML;
+  // this only switches which one is visible. Off with reduced motion; pauses off-screen.
+  var rot = document.querySelector(".rot");
+  var phrases = rot ? rot.querySelectorAll(".rot-i") : [];
+  if (rot && phrases.length > 1 && !reduce) {
+    var cur = 0, timer = 0, ROTATE_MS = 3000;
+    rot.classList.add("running");
+    var next = function () {
+      if (document.hidden) return;
+      var prev = phrases[cur];
+      prev.classList.remove("is-on"); prev.classList.add("is-out");
+      setTimeout(function () { prev.classList.remove("is-out"); }, 700);
+      cur = (cur + 1) % phrases.length;
+      phrases[cur].classList.add("is-on");
+    };
+    var start = function () { if (!timer) timer = setInterval(next, ROTATE_MS); };
+    var stop = function () { clearInterval(timer); timer = 0; };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }).observe(rot);
+    } else start();
+  }
 })();
