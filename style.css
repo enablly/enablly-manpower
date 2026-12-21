@@ -32,7 +32,6 @@ a{color:var(--red)}
 .nav::-webkit-scrollbar{display:none}
 .nav a{color:var(--navy);text-decoration:none;font-size:.92rem;font-weight:700;padding:6px 8px;border-radius:8px;white-space:nowrap}
 .nav a:hover{background:var(--navy-soft);color:var(--red)}
-.collab{font-size:.75rem;color:var(--muted);margin:0;padding-bottom:6px}
 section[id]{scroll-margin-top:var(--hdr)}
 
 /* Buttons */
@@ -166,6 +165,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 .site-footer{background:var(--navy-dk);color:#D3DCEB;padding:36px 0 90px;font-size:.92rem}
 .site-footer a{color:var(--yel)}
 .site-footer .small{color:#9DAAC2}
+.foot-collab{text-align:center;text-wrap:balance;font-size:.8rem;color:#9DAAC2;margin:22px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
 .foot-brand{font-weight:700;color:#fff}
 
 /* Floating WhatsApp */
