@@ -237,3 +237,7 @@ html[lang="zh-Hans"] .ribbon-red p{font-family:"Kaiti SC","STKaiti","KaiTi","Bia
   *,*::before,*::after{transition:none!important;animation:none!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* Pickaxe chat (Enablly Manpower Assistant): bottom-left, clear of the WhatsApp .fab */
+#deployment-8038bf6f-369e-4920-afb8-bb96bde44065>button{position:fixed!important;left:16px!important;right:auto!important;bottom:16px!important;z-index:59!important}
+#deployment-8038bf6f-369e-4920-afb8-bb96bde44065>div:not([role="alert"]){position:fixed!important;left:16px!important;right:auto!important;bottom:88px!important;z-index:59!important;transform-origin:left bottom!important;max-width:min(700px,calc(100vw - 32px))!important;max-height:min(500px,calc(100vh - 104px))!important}
