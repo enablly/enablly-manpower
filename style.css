@@ -266,3 +266,13 @@ html[lang="zh-Hans"] .ribbon-red p{font-family:"Kaiti SC","STKaiti","KaiTi","Bia
 .ai-hand.nudge{animation:ai-nudge .9s ease-in-out .2s 1}
 @keyframes ai-nudge{0%,100%{transform:none}35%{transform:translateX(14px)}65%{transform:translateX(-3px)}}
 @media (prefers-reduced-motion:reduce){.ai-hand.nudge{animation:none}}
+
+/* Decorative sparkle on the hero "Ask AI assistant" button */
+.ask-ai{position:relative}
+.ask-spark{position:absolute;top:-9px;right:-9px;width:28px;height:28px;line-height:0;pointer-events:none}
+.ask-spark svg{display:block;overflow:visible}
+.ask-spark path{transform-box:fill-box;transform-origin:center;animation:ask-twinkle 2.4s ease-in-out infinite}
+.ask-spark .ask-spark-mini{animation-name:ask-twinkle-mini;animation-delay:.35s}
+@keyframes ask-twinkle{0%,25%{transform:rotate(0deg) scale(1)}55%{transform:rotate(90deg) scale(0)}85%{transform:rotate(90deg) scale(1.15)}100%{transform:rotate(90deg) scale(1)}}
+@keyframes ask-twinkle-mini{0%,25%{transform:rotate(0deg) scale(1)}55%{transform:rotate(45deg) scale(0)}55.01%{transform:rotate(-45deg) scale(0)}85%{transform:rotate(0deg) scale(1.15)}100%{transform:rotate(0deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.ask-spark path{animation:none}}
