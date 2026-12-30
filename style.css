@@ -242,7 +242,7 @@ html[lang="zh-Hans"] .ribbon-red p{font-family:"Kaiti SC","STKaiti","KaiTi","Bia
 .ai-advisor{background:var(--navy-dk);color:#fff;padding:44px 0 48px;border-bottom:3px solid var(--yel)}
 .ai-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;max-width:1080px}
 .ai-pitch,.ai-chat{min-width:0}
-.ai-eyebrow{color:var(--yel);font-family:var(--cond);font-weight:900;font-size:.9rem;letter-spacing:.1em;margin-bottom:10px}
+.ai-eyebrow{display:inline-block;background:var(--yel);color:var(--navy);padding:5px 14px;border-radius:999px;font-family:var(--cond);font-weight:900;font-size:.9rem;letter-spacing:.1em;margin-bottom:10px}
 .ai-advisor h2{color:#fff;font-size:clamp(1.45rem,4vw,1.9rem);text-transform:none}
 .ai-invite{color:#D3DCEB}
 .ai-hand{display:none;width:96px;height:96px;margin:4px 0 8px auto}
